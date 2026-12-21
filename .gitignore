@@ -1,0 +1,53 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+/.pnpm-store/
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Build Outputs
+build
+dist
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+
+# Claude Code - local configuration
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Claude Code - temporary worktrees
+.claude/worktrees/
+
+# Claude Code - local state
+.claude/cache/
+.claude/debug/
+.claude/todos/
+
+# Codex / Agents - local state
+.agents/cache/
+.agents/tmp/
+.agents/logs/
+
+# TypeScript
+*.tsbuildinfo

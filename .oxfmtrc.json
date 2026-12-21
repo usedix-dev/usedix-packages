@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortImports": {
+    "customGroups": [
+      {
+        "groupName": "workspace",
+        "elementNamePattern": ["@usedix/**"]
+      }
+    ],
+    "newlinesBetween": false,
+    "groups": [
+      ["type-builtin", "value-builtin"],
+      ["type-external", "value-external"],
+      "workspace",
+      { "newlinesBetween": true },
+      ["type-internal", "value-internal", "subpath"],
+      ["type-parent", "type-sibling", "type-index", "value-parent", "value-sibling", "value-index"],
+      "style",
+      "unknown"
+    ]
+  },
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    "**/node_modules/**",
+    "**/.turbo/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/build/**",
+    "pnpm-lock.yaml"
+  ]
+}
