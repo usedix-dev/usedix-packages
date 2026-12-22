@@ -40,6 +40,14 @@
       "types": "./dist/joi.d.ts",
       "default": "./dist/joi.js"
     },
+    "./generate": {
+      "types": "./dist/generate.d.ts",
+      "default": "./dist/generate.js"
+    },
+    "./experimental": {
+      "types": "./dist/experimental.d.ts",
+      "default": "./dist/experimental.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
