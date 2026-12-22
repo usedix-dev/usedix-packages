@@ -8,7 +8,8 @@ import type {
   UnknownDataset,
 } from "valibot";
 
-import { parseRut, type CanonicalRut, type RutIssueCode, type RutOptions } from "./index.js";
+import { pickCanonical, pickInput, validateRut, type PickOutput } from "./adapter.js";
+import type { CanonicalRut, RutIssueCode, RutOptions } from "./index.js";
 
 // Valibot schemas are plain objects that follow its `BaseSchema` contract, so this subpath
 // only needs Valibot's types: it never loads `valibot` at runtime.
@@ -58,7 +59,7 @@ function describeType(value: unknown): string {
 function createSchema<Output extends string>(
   reference: RutValibotSchemaFactory,
   options: RutValibotOptions,
-  toOutput: (input: string, canonical: CanonicalRut) => Output,
+  toOutput: PickOutput<Output>,
 ): RutValibotSchema<Output> {
   return {
     kind: "schema",
@@ -85,11 +86,8 @@ function createSchema<Output extends string>(
       dataset: UnknownDataset,
       config: Config<BaseIssue<unknown>>,
     ): OutputDataset<Output, RutValibotIssue> {
-      const result = parseRut(dataset.value, options);
-      if (result.success) {
-        // parseRut only succeeds for strings.
-        return { typed: true, value: toOutput(dataset.value as string, result.value.canonical) };
-      }
+      const result = validateRut(dataset.value, options, toOutput);
+      if (result.success) return { typed: true, value: result.value };
       const issue: RutValibotIssue = {
         kind: "schema",
         type: "rut",
@@ -118,7 +116,7 @@ function createSchema<Output extends string>(
  * Accepts the same shapes as `parseRut`; each issue carries the core issue `code`.
  */
 export function rutSchema(options: RutValibotOptions = {}): RutValibotSchema<string> {
-  return createSchema(rutSchema, options, (input) => input);
+  return createSchema(rutSchema, options, pickInput);
 }
 
 /**
@@ -128,5 +126,5 @@ export function rutSchema(options: RutValibotOptions = {}): RutValibotSchema<str
 export function canonicalRutSchema(
   options: RutValibotOptions = {},
 ): RutValibotSchema<CanonicalRut> {
-  return createSchema(canonicalRutSchema, options, (_input, canonical) => canonical);
+  return createSchema(canonicalRutSchema, options, pickCanonical);
 }

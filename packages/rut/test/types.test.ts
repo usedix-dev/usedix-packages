@@ -1,6 +1,7 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import * as v from "valibot";
 import { describe, expectTypeOf, it } from "vitest";
+import * as z from "zod";
 import {
   computeVerifierDigit,
   formatRut,
@@ -21,6 +22,11 @@ import {
   canonicalRutSchema as valibotCanonicalRutSchema,
   rutSchema as valibotRutSchema,
 } from "@usedix/rut/valibot";
+import {
+  canonicalRutSchema as zodCanonicalRutSchema,
+  isRutZodIssue,
+  rutSchema as zodRutSchema,
+} from "@usedix/rut/zod";
 
 describe("public types", () => {
   it("types the Verifier digit as 0-9 or K", () => {
@@ -120,5 +126,33 @@ describe("Valibot types", () => {
     expectTypeOf<
       v.InferIssue<ReturnType<typeof valibotRutSchema>>["code"]
     >().toEqualTypeOf<RutIssueCode>();
+  });
+});
+
+describe("Zod types", () => {
+  it("takes a string as input", () => {
+    expectTypeOf<z.input<ReturnType<typeof zodRutSchema>>>().toEqualTypeOf<string>();
+    expectTypeOf<z.input<ReturnType<typeof zodCanonicalRutSchema>>>().toEqualTypeOf<string>();
+  });
+
+  it("infers the output of each schema", () => {
+    expectTypeOf<z.output<ReturnType<typeof zodRutSchema>>>().toEqualTypeOf<string>();
+    expectTypeOf<
+      z.output<ReturnType<typeof zodCanonicalRutSchema>>
+    >().toEqualTypeOf<CanonicalRut>();
+  });
+
+  it("types the Canonical RUT inside z.object", () => {
+    const schema = z.object({ rut: zodCanonicalRutSchema() });
+    expectTypeOf<z.output<typeof schema>>().toEqualTypeOf<{ rut: CanonicalRut }>();
+  });
+});
+
+describe("Zod issue types", () => {
+  it("narrows a Zod issue to one carrying the core issue code", () => {
+    const issue = {} as z.core.$ZodIssue;
+    if (isRutZodIssue(issue)) {
+      expectTypeOf(issue.params.code).toEqualTypeOf<RutIssueCode>();
+    }
   });
 });

@@ -6,59 +6,81 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, inject, it } from "vitest";
 
 const consumerDir = inject("consumerDir");
-// A module inside the consumer: everything is resolved the way the consumer's code would.
-const consumerModule = join(consumerDir, "consumer.mjs");
-const consumerRequire = createRequire(consumerModule);
+const bareConsumerDir = inject("bareConsumerDir");
 
-function importFromConsumer<T = Record<string, unknown>>(specifier: string): Promise<T> {
-  return import(import.meta.resolve(specifier, pathToFileURL(consumerModule)));
+// Imports `specifier` the way a module inside `dir` would resolve it.
+function importFrom<T = Record<string, unknown>>(dir: string, specifier: string): Promise<T> {
+  return import(import.meta.resolve(specifier, pathToFileURL(join(dir, "consumer.mjs"))));
 }
 
 interface PackedManifest {
   readonly exports: Record<string, { readonly default: string } | string>;
+  readonly peerDependencies?: Record<string, string>;
 }
 
 const packedManifest = JSON.parse(
-  readFileSync(consumerRequire.resolve("@usedix/rut/package.json"), "utf8"),
+  readFileSync(
+    createRequire(join(consumerDir, "consumer.mjs")).resolve("@usedix/rut/package.json"),
+    "utf8",
+  ),
 ) as PackedManifest;
+
+const peers = packedManifest.peerDependencies ?? {};
 
 const runtimeExports = Object.entries(packedManifest.exports).filter(
   ([subpath]) => subpath !== "./package.json",
 );
 
+// "zod/mini" → "zod", "@scope/pkg/sub" → "@scope/pkg".
+function packageNameOf(specifier: string): string {
+  const parts = specifier.split("/");
+  return parts.slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
+}
+
 function specifierOf(subpath: string): string {
   return subpath === "." ? "@usedix/rut" : `@usedix/rut/${subpath.slice(2)}`;
 }
 
+const allSpecifiers = runtimeExports.map(([subpath]) => specifierOf(subpath));
+// An adapter subpath is named after the peer it integrates ("./zod" for zod); every other
+// subpath must work with no schema library installed.
+const libraryFreeSpecifiers = runtimeExports
+  .filter(([subpath]) => !Object.hasOwn(peers, subpath.slice(2)))
+  .map(([subpath]) => specifierOf(subpath));
+// The libraries the spec names, plus any declared peer, in case one is ever renamed.
+const schemaLibraries = new Set(["zod", "valibot", "joi", ...Object.keys(peers)]);
+
 describe("the packed @usedix/rut", () => {
   it("runs the core from its root entry point", async () => {
-    const core = await importFromConsumer<typeof import("@usedix/rut")>("@usedix/rut");
+    const core = await importFrom<typeof import("@usedix/rut")>(bareConsumerDir, "@usedix/rut");
     expect(core.formatRut("123456785")).toBe("12.345.678-5");
   });
 
-  it.each(runtimeExports.map(([subpath]) => specifierOf(subpath)))(
-    "resolves and loads %s with no peer installed",
-    async (specifier) => {
-      await expect(importFromConsumer(specifier)).resolves.toBeTypeOf("object");
+  it.each(allSpecifiers)("loads %s with its peers installed", async (specifier) => {
+    await expect(importFrom(consumerDir, specifier)).resolves.toBeTypeOf("object");
+  });
+
+  it.each(libraryFreeSpecifiers)("loads %s with no schema library installed", async (specifier) => {
+    await expect(importFrom(bareConsumerDir, specifier)).resolves.toBeTypeOf("object");
+  });
+
+  it.each(libraryFreeSpecifiers)(
+    "resolves no schema library when importing %s, even with them installed",
+    (specifier) => {
+      // Run from inside the consumer, so @usedix/rut resolves to the tarball, not the workspace.
+      const recorder = join(consumerDir, "record-resolutions.mjs");
+      copyFileSync(fileURLToPath(new URL("./record-resolutions.mjs", import.meta.url)), recorder);
+      const run = spawnSync(process.execPath, [recorder, specifier], {
+        cwd: consumerDir,
+        encoding: "utf8",
+      });
+      expect(run.stderr).toBe("");
+      expect(run.status).toBe(0);
+      const resolved = JSON.parse(run.stdout) as string[];
+      expect(resolved).toContain(specifier);
+      expect(resolved.filter((name) => schemaLibraries.has(packageNameOf(name)))).toEqual([]);
     },
   );
-
-  it("loads no schema library when importing the core", () => {
-    // Run from inside the consumer, so @usedix/rut resolves to the tarball, not the workspace.
-    const recorder = join(consumerDir, "record-resolutions.mjs");
-    copyFileSync(fileURLToPath(new URL("./record-resolutions.mjs", import.meta.url)), recorder);
-    const run = spawnSync(process.execPath, [recorder, "@usedix/rut"], {
-      cwd: consumerDir,
-      encoding: "utf8",
-    });
-    expect(run.stderr).toBe("");
-    expect(run.status).toBe(0);
-    const resolved = JSON.parse(run.stdout) as string[];
-    expect(resolved).toContain("@usedix/rut");
-    expect(resolved.filter((specifier) => /^(?:zod|valibot|joi)(?:\/|$)/.test(specifier))).toEqual(
-      [],
-    );
-  });
 
   it("has a size-limit budget for every runtime subpath", () => {
     const budgets = JSON.parse(

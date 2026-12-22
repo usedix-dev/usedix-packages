@@ -19,5 +19,13 @@
     "import": "*",
     "limit": "1.25 kB",
     "gzip": true
+  },
+  {
+    "name": "@usedix/rut/zod",
+    "path": "dist/zod.js",
+    "import": "*",
+    "ignore": ["zod"],
+    "limit": "1.25 kB",
+    "gzip": true
   }
 ]
