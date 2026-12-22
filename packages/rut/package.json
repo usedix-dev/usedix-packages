@@ -1,6 +1,6 @@
 {
   "name": "@usedix/rut",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Parse and validate Chilean RUTs. Zero-dependency core.",
   "keywords": [
     "chile",
