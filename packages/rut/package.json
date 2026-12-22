@@ -15,7 +15,9 @@
     "directory": "packages/rut"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills",
+    "README.es.md"
   ],
   "type": "module",
   "sideEffects": false,

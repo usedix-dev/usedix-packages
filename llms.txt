@@ -1,0 +1,13 @@
+# usedix packages
+
+> Public, open-source TypeScript packages for identifiers and data specific to Chile, published to npm under the `@usedix` scope. ESM only, typed, documented in English and Spanish.
+
+## Packages
+
+- [@usedix/rut](https://github.com/usedix-dev/usedix-packages/blob/main/packages/rut/README.md): parse, validate and format Chilean RUTs. Zero-dependency core, schema adapters for Standard Schema, Valibot, Zod and Joi, a test-data generator, and an agent skill at `skills/usedix-rut/SKILL.md` in the published package. [Spanish README](https://github.com/usedix-dev/usedix-packages/blob/main/packages/rut/README.es.md).
+
+## Project
+
+- [AGENTS.md](https://github.com/usedix-dev/usedix-packages/blob/main/AGENTS.md): how agents work in this repo.
+- [GLOSSARY.md](https://github.com/usedix-dev/usedix-packages/blob/main/GLOSSARY.md): the domain language the code and docs use.
+- [Architecture decisions](https://github.com/usedix-dev/usedix-packages/tree/main/docs/adr): the recorded decisions behind the packages.
