@@ -1,0 +1,9 @@
+[
+  {
+    "name": "@usedix/rut (core)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "1 kB",
+    "gzip": true
+  }
+]
