@@ -1,4 +1,5 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
+import * as v from "valibot";
 import { describe, expectTypeOf, it } from "vitest";
 import {
   computeVerifierDigit,
@@ -16,6 +17,10 @@ import {
   type VerifierDigit,
 } from "@usedix/rut";
 import { canonicalRutSchema, rutSchema } from "@usedix/rut/standard-schema";
+import {
+  canonicalRutSchema as valibotCanonicalRutSchema,
+  rutSchema as valibotRutSchema,
+} from "@usedix/rut/valibot";
 
 describe("public types", () => {
   it("types the Verifier digit as 0-9 or K", () => {
@@ -90,5 +95,30 @@ describe("Standard Schema types", () => {
     } else {
       expectTypeOf(result.value).toEqualTypeOf<CanonicalRut>();
     }
+  });
+});
+
+describe("Valibot types", () => {
+  it("is a Valibot schema with a string input", () => {
+    expectTypeOf(valibotRutSchema()).toExtend<v.GenericSchema<string, string>>();
+    expectTypeOf(valibotCanonicalRutSchema()).toExtend<v.GenericSchema<string, CanonicalRut>>();
+  });
+
+  it("infers the output of each schema", () => {
+    expectTypeOf<v.InferOutput<ReturnType<typeof valibotRutSchema>>>().toEqualTypeOf<string>();
+    expectTypeOf<
+      v.InferOutput<ReturnType<typeof valibotCanonicalRutSchema>>
+    >().toEqualTypeOf<CanonicalRut>();
+  });
+
+  it("types the Canonical RUT inside v.object", () => {
+    const schema = v.object({ rut: valibotCanonicalRutSchema() });
+    expectTypeOf<v.InferOutput<typeof schema>>().toEqualTypeOf<{ rut: CanonicalRut }>();
+  });
+
+  it("types the core issue code on its issues", () => {
+    expectTypeOf<
+      v.InferIssue<ReturnType<typeof valibotRutSchema>>["code"]
+    >().toEqualTypeOf<RutIssueCode>();
   });
 });
