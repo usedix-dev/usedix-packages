@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "@usedix/tsconfig/base.json",
   "compilerOptions": {
     "paths": {
       "@usedix/rut": ["./src/index.ts"],
