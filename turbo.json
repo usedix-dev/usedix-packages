@@ -10,6 +10,18 @@
     },
     "test": {
       "dependsOn": ["^build"]
+    },
+    "test:pack": {
+      "dependsOn": ["build"]
+    },
+    "publint": {
+      "dependsOn": ["build"]
+    },
+    "attw": {
+      "dependsOn": ["build"]
+    },
+    "size-limit": {
+      "dependsOn": ["build"]
     }
   }
 }
