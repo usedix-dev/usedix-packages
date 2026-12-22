@@ -221,6 +221,9 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      '@usedix/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
       publint:
         specifier: 0.3.25
         version: 0.3.25
@@ -236,6 +239,8 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12))
+
+  packages/tsconfig: {}
 
 packages:
 

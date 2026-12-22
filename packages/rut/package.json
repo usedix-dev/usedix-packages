@@ -47,6 +47,7 @@
     "@size-limit/preset-small-lib": "14.3.0",
     "@standard-schema/spec": "1.1.0",
     "@types/node": "26.6.12",
+    "@usedix/tsconfig": "workspace:*",
     "publint": "0.3.25",
     "size-limit": "14.3.0",
     "tsdown": "0.23.11",
