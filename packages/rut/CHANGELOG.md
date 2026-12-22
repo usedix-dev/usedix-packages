@@ -1,5 +1,11 @@
 # @usedix/rut
 
+## 1.0.1
+
+### Patch Changes
+
+- [#28](https://github.com/usedix-dev/usedix-packages/pull/28) [`5a1c602`](https://github.com/usedix-dev/usedix-packages/commit/5a1c602b37b74c899f3718f41d101032c044ef8d) Thanks [@nikosantis](https://github.com/nikosantis)! - Document installing the agent skill with the `skills` CLI: `skills sync` links it from `node_modules`, and `skills add usedix-dev/usedix-packages --skill usedix-rut` installs it from GitHub.
+
 ## 1.0.0
 
 ### Major Changes
