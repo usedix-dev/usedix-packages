@@ -60,6 +60,20 @@ function fail(code: RutIssueCode): ParseRutFailure {
   return { success: false, issue: { code, message: MESSAGES[code] } };
 }
 
+/**
+ * Thrown by {@link toCanonicalRut}, {@link formatRut} and {@link computeVerifierDigit} on
+ * invalid input. Never contains the submitted value.
+ */
+export class RutError extends Error {
+  override readonly name = "RutError";
+  readonly code: RutIssueCode;
+
+  constructor(code: RutIssueCode) {
+    super(MESSAGES[code]);
+    this.code = code;
+  }
+}
+
 // Verifier digit for each weighted-sum remainder modulo 11 (0 -> "0", 1 -> "K", 2 -> "9", ...).
 const VERIFIER_BY_REMAINDER = ["0", "K", "9", "8", "7", "6", "5", "4", "3", "2", "1"] as const;
 
@@ -71,6 +85,27 @@ function computeVerifier(body: string): VerifierDigit {
     multiplier = multiplier === 7 ? 2 : multiplier + 1;
   }
   return VERIFIER_BY_REMAINDER[sum % 11]!;
+}
+
+// Strips leading zeros from a string of digits; null unless 1 to 8 digits and not zero remain.
+function toBody(digits: string): string | null {
+  const body = digits.replace(/^0+/, "");
+  return body.length >= 1 && body.length <= 8 ? body : null;
+}
+
+/**
+ * Computes the Verifier digit of `body` by modulo 11.
+ *
+ * `body` must be a string of ASCII digits; leading zeros are ignored, and what remains
+ * must be 1 to 8 digits and not zero. Throws {@link RutError} with `invalid_type` or
+ * `invalid_body` otherwise.
+ */
+export function computeVerifierDigit(body: string): VerifierDigit {
+  if (typeof body !== "string") throw new RutError("invalid_type");
+  if (!/^\d+$/.test(body)) throw new RutError("invalid_body");
+  const stripped = toBody(body);
+  if (stripped === null) throw new RutError("invalid_body");
+  return computeVerifier(stripped);
 }
 
 // Compact or dashed body, or correctly grouped thousands followed by a dash.
@@ -90,9 +125,9 @@ export function parseRut(input: unknown, options: RutOptions = {}): ParseRutResu
   const trimmed = input.trim();
   if (!RUT_SHAPE.test(trimmed)) return fail("invalid_format");
   const compact = trimmed.replace(/[.-]/g, "").toUpperCase();
-  const body = compact.slice(0, -1).replace(/^0+/, "");
+  const body = toBody(compact.slice(0, -1));
   const verifier = compact.slice(-1);
-  if (body.length === 0 || body.length > 8) return fail("invalid_body");
+  if (body === null) return fail("invalid_body");
   const expected = computeVerifier(body);
   if (verifier !== expected) return fail("invalid_verifier");
   if (options.rejectRepeatedDigits && /^(\d)\1+$/.test(body)) return fail("repeated_digits");
@@ -100,6 +135,36 @@ export function parseRut(input: unknown, options: RutOptions = {}): ParseRutResu
     success: true,
     value: { body, verifier: expected, canonical: `${body}${expected}` as CanonicalRut },
   };
+}
+
+function parseOrThrow(input: unknown, options: RutOptions | undefined): ParsedRut {
+  const result = parseRut(input, options);
+  if (!result.success) throw new RutError(result.issue.code);
+  return result.value;
+}
+
+/**
+ * Returns the Canonical RUT of `input` (`123456785`), accepting the same shapes as
+ * {@link parseRut}. Throws {@link RutError} with the issue code on invalid input.
+ */
+export function toCanonicalRut(input: unknown, options?: RutOptions): CanonicalRut {
+  return parseOrThrow(input, options).canonical;
+}
+
+export interface FormatRutOptions extends RutOptions {
+  /** Group the Body's thousands with dots (`12.345.678-5`). Defaults to `true`; `false` yields `12345678-5`. */
+  readonly dots?: boolean | undefined;
+}
+
+/**
+ * Formats `input` as a Display RUT (`12.345.678-5`), or dash-only (`12345678-5`) with
+ * `dots: false`. Accepts the same shapes as {@link parseRut} and throws {@link RutError}
+ * with the issue code on invalid input.
+ */
+export function formatRut(input: unknown, options: FormatRutOptions = {}): string {
+  const { body, verifier } = parseOrThrow(input, options);
+  const shownBody = options.dots === false ? body : body.replace(/\B(?=(\d{3})+$)/g, ".");
+  return `${shownBody}-${verifier}`;
 }
 
 /** Whether `input` is a valid RUT under the same rules as {@link parseRut}. */
