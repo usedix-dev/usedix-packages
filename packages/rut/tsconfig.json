@@ -2,7 +2,8 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "@usedix/rut": ["./src/index.ts"]
+      "@usedix/rut": ["./src/index.ts"],
+      "@usedix/rut/standard-schema": ["./src/standard-schema.ts"]
     }
   },
   "include": ["src", "test", "test-pack", "*.config.ts"]

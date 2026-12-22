@@ -215,6 +215,9 @@ importers:
       '@size-limit/preset-small-lib':
         specifier: 14.3.0
         version: 14.3.0(size-limit@14.3.0)
+      '@standard-schema/spec':
+        specifier: 1.1.0
+        version: 1.1.0
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -673,6 +676,9 @@ packages:
     engines: {node: ^22.19.0 || ^24.5.0 || >=26.0.0}
     peerDependencies:
       size-limit: 14.3.0
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
   '@turbo/darwin-64@2.11.17':
     resolution: {integrity: sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q==}
@@ -1888,6 +1894,8 @@ snapshots:
     dependencies:
       rolldown: 1.5.1
       size-limit: 14.3.0
+
+  '@standard-schema/spec@1.1.0': {}
 
   '@turbo/darwin-64@2.11.17':
     optional: true
