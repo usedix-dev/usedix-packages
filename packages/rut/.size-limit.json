@@ -27,5 +27,13 @@
     "ignore": ["zod"],
     "limit": "1.25 kB",
     "gzip": true
+  },
+  {
+    "name": "@usedix/rut/joi",
+    "path": "dist/joi.js",
+    "import": "*",
+    "ignore": ["joi"],
+    "limit": "1.25 kB",
+    "gzip": true
   }
 ]

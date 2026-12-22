@@ -1,4 +1,5 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
+import type Joi from "joi";
 import * as v from "valibot";
 import { describe, expectTypeOf, it } from "vitest";
 import * as z from "zod";
@@ -17,6 +18,10 @@ import {
   type RutIssueCode,
   type VerifierDigit,
 } from "@usedix/rut";
+import {
+  canonicalRutSchema as joiCanonicalRutSchema,
+  rutSchema as joiRutSchema,
+} from "@usedix/rut/joi";
 import { canonicalRutSchema, rutSchema } from "@usedix/rut/standard-schema";
 import {
   canonicalRutSchema as valibotCanonicalRutSchema,
@@ -154,5 +159,21 @@ describe("Zod issue types", () => {
     if (isRutZodIssue(issue)) {
       expectTypeOf(issue.params.code).toEqualTypeOf<RutIssueCode>();
     }
+  });
+});
+
+describe("Joi types", () => {
+  it("types the validated value of rutSchema as a string", () => {
+    const result = joiRutSchema().validate("");
+    if (result.error === undefined) expectTypeOf(result.value).toEqualTypeOf<string>();
+  });
+
+  it("types the validated value of canonicalRutSchema as a Canonical RUT", () => {
+    const result = joiCanonicalRutSchema().validate("");
+    if (result.error === undefined) expectTypeOf(result.value).toEqualTypeOf<CanonicalRut>();
+  });
+
+  it("composes inside Joi.object", () => {
+    expectTypeOf(joiCanonicalRutSchema()).toExtend<Joi.SchemaLike>();
   });
 });
