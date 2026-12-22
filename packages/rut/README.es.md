@@ -286,7 +286,23 @@ Importar `@usedix/rut` nunca carga Valibot, Zod, Joi, el generador ni las funcio
 
 ## Skill para agentes
 
-El paquete incluye una [Agent Skill](https://agentskills.io) en `node_modules/@usedix/rut/skills/usedix-rut`. Orienta a los agentes de código a usar `parseRut` y `canonicalRutSchema` en vez de regex escritas a mano. Enlázala en la carpeta de skills de tu agente, así se mantiene al día con la versión instalada. Las rutas suponen una carpeta `node_modules` en la raíz del proyecto (npm, pnpm, o Yarn con `nodeLinker: node-modules`):
+El paquete incluye una [Agent Skill](https://agentskills.io) en `node_modules/@usedix/rut/skills/usedix-rut`. Orienta a los agentes de código a usar `parseRut` y `canonicalRutSchema` en vez de regex escritas a mano.
+
+El [CLI `skills`](https://github.com/vercel-labs/skills) la enlaza desde `node_modules` en las carpetas de skills de tus agentes, así se mantiene al día con la versión instalada. Vuelve a correr `sync` cuando actualices `@usedix/rut`:
+
+```sh
+npm install -D skills && npx skills sync      # npm
+pnpm add -D skills && pnpm exec skills sync   # pnpm
+yarn add -D skills && yarn skills sync        # Yarn
+```
+
+Para instalarla desde GitHub, sin el paquete (sigue `main`, no tu versión instalada):
+
+```sh
+npx skills add usedix-dev/usedix-packages --skill usedix-rut
+```
+
+O enlázala a mano. Las rutas suponen una carpeta `node_modules` en la raíz del proyecto (npm, pnpm, o Yarn con `nodeLinker: node-modules`):
 
 ```sh
 # Claude Code

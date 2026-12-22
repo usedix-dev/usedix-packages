@@ -284,7 +284,23 @@ Importing `@usedix/rut` never loads Valibot, Zod, Joi, the generator or the expe
 
 ## Agent skill
 
-The package ships an [Agent Skill](https://agentskills.io) at `node_modules/@usedix/rut/skills/usedix-rut`. It steers coding agents to `parseRut` and `canonicalRutSchema` instead of hand-written regexes. Link it into your agent's skills folder, so it stays in step with the installed version. The paths assume a `node_modules` folder at the project root (npm, pnpm, or Yarn with `nodeLinker: node-modules`):
+The package ships an [Agent Skill](https://agentskills.io) at `node_modules/@usedix/rut/skills/usedix-rut`. It steers coding agents to `parseRut` and `canonicalRutSchema` instead of hand-written regexes.
+
+The [`skills` CLI](https://github.com/vercel-labs/skills) links it from `node_modules` into your agents' skills folders, so it stays in step with the installed version. Run `sync` again after you upgrade `@usedix/rut`:
+
+```sh
+npm install -D skills && npx skills sync      # npm
+pnpm add -D skills && pnpm exec skills sync   # pnpm
+yarn add -D skills && yarn skills sync        # Yarn
+```
+
+To install it from GitHub instead, without the package (it tracks `main`, not your installed version):
+
+```sh
+npx skills add usedix-dev/usedix-packages --skill usedix-rut
+```
+
+Or link it by hand. The paths assume a `node_modules` folder at the project root (npm, pnpm, or Yarn with `nodeLinker: node-modules`):
 
 ```sh
 # Claude Code

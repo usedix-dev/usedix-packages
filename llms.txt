@@ -9,6 +9,7 @@
 ## Project
 
 - [README.md](https://github.com/usedix-dev/usedix-packages/blob/main/README.md): the repo overview, development and release flow.
+- [skills.sh.json](https://github.com/usedix-dev/usedix-packages/blob/main/skills.sh.json): where the `skills` CLI finds each package's agent skill (`npx skills add usedix-dev/usedix-packages --skill <name>`).
 - [CONTRIBUTING.md](https://github.com/usedix-dev/usedix-packages/blob/main/CONTRIBUTING.md): issue-first changes, rules for AI-written issues, changesets and pull request titles.
 - [SECURITY.md](https://github.com/usedix-dev/usedix-packages/blob/main/SECURITY.md): how to report a vulnerability privately.
 - [AGENTS.md](https://github.com/usedix-dev/usedix-packages/blob/main/AGENTS.md): how agents work in this repo.

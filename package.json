@@ -12,7 +12,7 @@
     "publint": "turbo run publint",
     "attw": "turbo run attw",
     "size-limit": "turbo run size-limit",
-    "lint": "oxlint .",
+    "lint": "oxlint . && node scripts/check-skills.mjs",
     "lint:fix": "oxlint --fix .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",

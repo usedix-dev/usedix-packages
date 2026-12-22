@@ -15,6 +15,26 @@ Every package is:
 - **Documented** in English and Spanish, with an agent skill shipped inside the package.
 - **Released with provenance** from this repository, with a changelog per package.
 
+## Agent skills
+
+A package can ship an [Agent Skill](https://agentskills.io) that teaches coding agents to use it. In a project that depends on the package, the [`skills` CLI](https://github.com/vercel-labs/skills) links every shipped skill from `node_modules`, matching the installed version:
+
+```sh
+npx skills sync
+```
+
+Or install one skill straight from this repository by its name. Always pass `--skill`: the repo also holds the skills its own maintainers use.
+
+```sh
+npx skills add usedix-dev/usedix-packages --skill usedix-rut
+```
+
+| Skill        | Package                       |
+| ------------ | ----------------------------- |
+| `usedix-rut` | [`@usedix/rut`](packages/rut) |
+
+To add a skill to a package, put it at `packages/<package>/skills/<skill>/SKILL.md`, with a frontmatter `name` equal to `<skill>`, and include `"skills"` in the package's `files`. List the package's `skills` folder in [`skills.sh.json`](skills.sh.json) so `skills add` finds it, and add a row above. `pnpm lint` checks all of this.
+
 ## Development
 
 Requires the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version in `package.json` (`packageManager`).
@@ -25,7 +45,7 @@ pnpm build        # build every package
 pnpm test         # unit and type tests
 pnpm test:pack    # tests against the packed tarball, as npm would publish it
 pnpm typecheck
-pnpm lint
+pnpm lint         # oxlint, plus the agent skill checks
 pnpm format
 ```
 
