@@ -1,0 +1,22 @@
+name: Triage
+
+# Every new issue enters the triage queue, whether it came from a form, the API or another repository.
+on:
+  issues:
+    types: [opened, transferred]
+
+permissions: {}
+
+jobs:
+  label:
+    name: label
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - run: gh issue edit "$NUMBER" --repo "$REPO" --add-label needs-triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}

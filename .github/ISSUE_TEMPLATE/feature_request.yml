@@ -1,0 +1,45 @@
+name: Feature request
+description: Propose a new function, option, subpath or package.
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature requests are discussed before any code is written: please wait for the maintainer to accept the issue before opening a pull request.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@usedix/rut"
+        - A new package
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do and why the current API makes it hard.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The API you would like, with a usage example.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds you use today, or other designs you considered.
+  - type: checkboxes
+    id: ai
+    attributes:
+      label: AI assistance
+      description: See "Issues written with AI" in CONTRIBUTING.md.
+      options:
+        - label: I wrote or reviewed every line of this issue myself.
+          required: true
