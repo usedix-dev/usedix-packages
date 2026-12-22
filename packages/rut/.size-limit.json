@@ -35,5 +35,19 @@
     "ignore": ["joi"],
     "limit": "1.25 kB",
     "gzip": true
+  },
+  {
+    "name": "@usedix/rut/generate",
+    "path": "dist/generate.js",
+    "import": "*",
+    "limit": "1 kB",
+    "gzip": true
+  },
+  {
+    "name": "@usedix/rut/experimental",
+    "path": "dist/experimental.js",
+    "import": "*",
+    "limit": "1 kB",
+    "gzip": true
   }
 ]

@@ -62,7 +62,8 @@ function fail(code: RutIssueCode): ParseRutFailure {
 
 /**
  * Thrown by {@link toCanonicalRut}, {@link formatRut} and {@link computeVerifierDigit} on
- * invalid input. Never contains the submitted value.
+ * invalid input, and by `inferRutKind` from `@usedix/rut/experimental`. Never contains the
+ * submitted value.
  */
 export class RutError extends Error {
   override readonly name = "RutError";

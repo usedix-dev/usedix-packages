@@ -18,6 +18,8 @@ import {
   type RutIssueCode,
   type VerifierDigit,
 } from "@usedix/rut";
+import { inferRutKind } from "@usedix/rut/experimental";
+import { generateRut } from "@usedix/rut/generate";
 import {
   canonicalRutSchema as joiCanonicalRutSchema,
   rutSchema as joiRutSchema,
@@ -175,5 +177,15 @@ describe("Joi types", () => {
 
   it("composes inside Joi.object", () => {
     expectTypeOf(joiCanonicalRutSchema()).toExtend<Joi.SchemaLike>();
+  });
+});
+
+describe("generator and experimental types", () => {
+  it("types a generated RUT as a Canonical RUT", () => {
+    expectTypeOf(generateRut).returns.toEqualTypeOf<CanonicalRut>();
+  });
+
+  it("types the Inferred kind as its two holders", () => {
+    expectTypeOf(inferRutKind).returns.toEqualTypeOf<"natural-person" | "legal-entity">();
   });
 });
