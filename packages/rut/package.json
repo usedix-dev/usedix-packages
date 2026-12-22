@@ -1,0 +1,46 @@
+{
+  "name": "@usedix/rut",
+  "version": "0.0.0",
+  "description": "Parse and validate Chilean RUTs. Zero-dependency core.",
+  "keywords": [
+    "chile",
+    "modulo-11",
+    "rut",
+    "validation"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usedix-dev/usedix-packages.git",
+    "directory": "packages/rut"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

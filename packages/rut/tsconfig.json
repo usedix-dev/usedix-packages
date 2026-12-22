@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@usedix/rut": ["./src/index.ts"]
+    }
+  },
+  "include": ["src", "test", "*.config.ts"]
+}
