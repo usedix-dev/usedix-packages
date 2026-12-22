@@ -115,3 +115,26 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm size-limit
+
+  # A PR that changes what a package ships (see changedFilePatterns in
+  # .changeset/config.json) must add a changeset. Skipped on pushes and on this repo's
+  # own version PR, which consumes the changesets; a skipped job still satisfies a
+  # required check, so a fork's branch of the same name is not skipped.
+  changeset:
+    name: changeset
+    if: >-
+      github.event_name == 'pull_request' &&
+      !(github.head_ref == 'changeset-release/main' &&
+        github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Changesets diffs against the merge base with the target branch.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: pnpm changeset status --since="origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
