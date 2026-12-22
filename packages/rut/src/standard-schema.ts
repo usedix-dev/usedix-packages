@@ -1,4 +1,5 @@
-import { parseRut, type CanonicalRut, type RutIssue, type RutOptions } from "./index.js";
+import { pickCanonical, pickInput, validateRut, type PickOutput } from "./adapter.js";
+import type { CanonicalRut, RutIssue, RutOptions } from "./index.js";
 
 // The Standard Schema v1 interfaces this subpath implements, copied from
 // `@standard-schema/spec` (MIT) as the spec invites, so the subpath has no dependency.
@@ -35,20 +36,19 @@ export interface RutSchemaOptions extends RutOptions {
 
 function createSchema<Output extends string>(
   options: RutSchemaOptions,
-  toOutput: (input: string, canonical: CanonicalRut) => Output,
+  toOutput: PickOutput<Output>,
 ): RutStandardSchema<Output> {
   return {
     "~standard": {
       version: 1,
       vendor: "@usedix/rut",
       validate(value) {
-        const result = parseRut(value, options);
+        const result = validateRut(value, options, toOutput);
         if (!result.success) {
           const { code, message } = result.issue;
           return { issues: [{ code, message: options.message ?? message }] };
         }
-        // parseRut only succeeds for strings.
-        return { value: toOutput(value as string, result.value.canonical) };
+        return { value: result.value };
       },
     },
   };
@@ -59,7 +59,7 @@ function createSchema<Output extends string>(
  * Accepts the same shapes as `parseRut`; each issue carries the core issue `code`.
  */
 export function rutSchema(options: RutSchemaOptions = {}): RutStandardSchema<string> {
-  return createSchema(options, (input) => input);
+  return createSchema(options, pickInput);
 }
 
 /**
@@ -69,5 +69,5 @@ export function rutSchema(options: RutSchemaOptions = {}): RutStandardSchema<str
 export function canonicalRutSchema(
   options: RutSchemaOptions = {},
 ): RutStandardSchema<CanonicalRut> {
-  return createSchema(options, (_input, canonical) => canonical);
+  return createSchema(options, pickCanonical);
 }

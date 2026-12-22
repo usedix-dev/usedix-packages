@@ -1,5 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,25 +15,32 @@ import type { TestProject } from "vitest/node";
 
 declare module "vitest" {
   export interface ProvidedContext {
-    /** A directory whose node_modules holds only the packed @usedix/rut tarball. */
+    /** A consumer with the packed @usedix/rut and every optional peer installed. */
     consumerDir: string;
+    /** A consumer with the packed @usedix/rut alone: no schema library installed. */
+    bareConsumerDir: string;
   }
 }
 
 const packageDir = fileURLToPath(new URL("..", import.meta.url));
 
+function extract(tarball: string, consumerDir: string): string {
+  const installDir = join(consumerDir, "node_modules", "@usedix", "rut");
+  mkdirSync(installDir, { recursive: true });
+  execFileSync("tar", ["-xzf", tarball, "-C", installDir, "--strip-components=1"]);
+  return installDir;
+}
+
 /**
- * Packs the built package and unpacks the tarball, alone, into a throwaway consumer's
- * node_modules, so tests see exactly what npm would publish and nothing from the workspace.
+ * Packs the built package and unpacks the tarball into two throwaway consumers, so tests see
+ * exactly what npm would publish. One also gets the optional peers (the schema libraries),
+ * linked from the workspace, as a consumer using an adapter would; the other gets none.
  * Extracting is enough while the package has no runtime dependencies.
  */
 export default function setup(project: TestProject): () => void {
   const root = mkdtempSync(join(tmpdir(), "usedix-rut-pack-"));
   const tarballDir = join(root, "tarball");
-  const consumerDir = join(root, "consumer");
-  const installDir = join(consumerDir, "node_modules", "@usedix", "rut");
   mkdirSync(tarballDir);
-  mkdirSync(installDir, { recursive: true });
 
   execFileSync("pnpm", ["pack", "--pack-destination", tarballDir], {
     cwd: packageDir,
@@ -33,14 +48,22 @@ export default function setup(project: TestProject): () => void {
   });
   const [tarball] = readdirSync(tarballDir).filter((name) => name.endsWith(".tgz"));
   if (tarball === undefined) throw new Error("pnpm pack produced no tarball");
-  execFileSync("tar", [
-    "-xzf",
-    join(tarballDir, tarball),
-    "-C",
-    installDir,
-    "--strip-components=1",
-  ]);
+
+  const bareConsumerDir = join(root, "bare-consumer");
+  extract(join(tarballDir, tarball), bareConsumerDir);
+
+  const consumerDir = join(root, "consumer");
+  const installDir = extract(join(tarballDir, tarball), consumerDir);
+  const { peerDependencies = {} } = JSON.parse(
+    readFileSync(join(installDir, "package.json"), "utf8"),
+  ) as { peerDependencies?: Record<string, string> };
+  for (const peer of Object.keys(peerDependencies)) {
+    const target = join(consumerDir, "node_modules", peer);
+    mkdirSync(join(target, ".."), { recursive: true });
+    symlinkSync(realpathSync(join(packageDir, "node_modules", peer)), target, "dir");
+  }
 
   project.provide("consumerDir", consumerDir);
+  project.provide("bareConsumerDir", bareConsumerDir);
   return () => rmSync(root, { recursive: true, force: true });
 }
