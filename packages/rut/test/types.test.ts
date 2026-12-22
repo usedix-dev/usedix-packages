@@ -1,7 +1,13 @@
 import { describe, expectTypeOf, it } from "vitest";
 import {
+  computeVerifierDigit,
+  formatRut,
   parseRut,
+  toCanonicalRut,
   type CanonicalRut,
+  type FormatRutOptions,
+  type RutError,
+  type RutOptions,
   type ParseRutFailure,
   type ParseRutResult,
   type ParseRutSuccess,
@@ -18,6 +24,24 @@ describe("public types", () => {
 
   it("exposes each branch of the result under its own name", () => {
     expectTypeOf<ParseRutSuccess | ParseRutFailure>().toEqualTypeOf<ParseRutResult>();
+  });
+
+  it("brands the output of toCanonicalRut", () => {
+    expectTypeOf(toCanonicalRut).returns.toEqualTypeOf<CanonicalRut>();
+    expectTypeOf<string>().not.toExtend<CanonicalRut>();
+  });
+
+  it("types the Verifier digit returned by computeVerifierDigit", () => {
+    expectTypeOf(computeVerifierDigit).returns.toEqualTypeOf<VerifierDigit>();
+  });
+
+  it("types the code of a RutError", () => {
+    expectTypeOf<RutError["code"]>().toEqualTypeOf<RutIssueCode>();
+  });
+
+  it("accepts dots alongside the shared options in formatRut", () => {
+    expectTypeOf(formatRut).parameter(1).toEqualTypeOf<FormatRutOptions | undefined>();
+    expectTypeOf<RutOptions>().toExtend<FormatRutOptions>();
   });
 
   it("narrows a parse result on success", () => {
