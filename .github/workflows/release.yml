@@ -1,0 +1,74 @@
+name: Release
+
+# On every push to main, Changesets either opens (or updates) the version PR from the
+# pending changesets, or, when there are none left because that PR was just merged,
+# publishes every package whose version is not on npm yet.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# One release at a time, never cancelled half-way through a publish.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    # Forks have neither the App nor the npm trusted publisher.
+    if: github.repository == 'usedix-dev/usedix-packages'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # npm's trusted publisher for each package names this workflow and environment.
+    environment: npm
+    permissions:
+      contents: write # push the version branch, tags and GitHub Releases
+      pull-requests: write # open the version PR
+      id-token: write # the App token and npm trusted publishing (OIDC), with provenance
+    steps:
+      # A GitHub App token, so the version PR it opens runs CI (a PR opened with
+      # GITHUB_TOKEN triggers no workflows, and its required checks would never report).
+      # With no private key, the action authenticates the App through Actions OIDC
+      # (id-token: write, a private App owned by this org): no long-lived secret exists.
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          # Only what the action needs, whatever else the App is granted.
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # changesets/action sets up its own command-scoped git credentials from
+          # github-token, so the token never sits in .git/config during install and build.
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+
+      # A public package still at 0.0.0 has never been versioned by a changeset: publishing
+      # it would ship a placeholder. Hold publishing until every one has a real version.
+      - name: Check every public package has been versioned
+        id: guard
+        run: |
+          node --input-type=module -e '
+            import { appendFileSync, readdirSync, readFileSync } from "node:fs";
+            const unversioned = readdirSync("packages")
+              .map((dir) => JSON.parse(readFileSync(`packages/${dir}/package.json`, "utf8")))
+              .filter((pkg) => !pkg.private && pkg.version === "0.0.0")
+              .map((pkg) => pkg.name);
+            if (unversioned.length > 0) console.log(`Not publishing; still at 0.0.0: ${unversioned.join(", ")}`);
+            appendFileSync(process.env.GITHUB_OUTPUT, `publish=${unversioned.length === 0}\n`);
+          '
+
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          version-script: pnpm version-packages
+          # Empty while the guard holds publishing: the action then only opens the version PR.
+          publish-script: ${{ steps.guard.outputs.publish == 'true' && 'pnpm release' || '' }}
+          pr-title: "chore: version packages"
+          commit-message: "chore: version packages"
