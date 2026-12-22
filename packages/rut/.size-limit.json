@@ -12,5 +12,12 @@
     "import": "*",
     "limit": "1 kB",
     "gzip": true
+  },
+  {
+    "name": "@usedix/rut/valibot",
+    "path": "dist/valibot.js",
+    "import": "*",
+    "limit": "1.25 kB",
+    "gzip": true
   }
 ]
