@@ -9,6 +9,8 @@
 ## Project
 
 - [README.md](https://github.com/usedix-dev/usedix-packages/blob/main/README.md): the repo overview, development and release flow.
+- [CONTRIBUTING.md](https://github.com/usedix-dev/usedix-packages/blob/main/CONTRIBUTING.md): issue-first changes, rules for AI-written issues, changesets and pull request titles.
+- [SECURITY.md](https://github.com/usedix-dev/usedix-packages/blob/main/SECURITY.md): how to report a vulnerability privately.
 - [AGENTS.md](https://github.com/usedix-dev/usedix-packages/blob/main/AGENTS.md): how agents work in this repo.
 - [GLOSSARY.md](https://github.com/usedix-dev/usedix-packages/blob/main/GLOSSARY.md): the domain language the code and docs use.
 - [Architecture decisions](https://github.com/usedix-dev/usedix-packages/tree/main/docs/adr): the recorded decisions behind the packages.

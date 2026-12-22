@@ -33,7 +33,7 @@ pnpm format
 
 ## Contributing
 
-Open an issue before a non-trivial change. A pull request that changes what a package ships needs a changeset: run `pnpm changeset`. [`.changeset/README.md`](.changeset/README.md) explains when and how. Domain language lives in [`GLOSSARY.md`](GLOSSARY.md), decisions in [`docs/adr`](docs/adr), and the rules for coding agents in [`AGENTS.md`](AGENTS.md). [`llms.txt`](llms.txt) indexes the docs for agents.
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open an issue or a pull request: it covers when to open an issue first, changesets and pull request titles. Report vulnerabilities privately, as [`SECURITY.md`](SECURITY.md) explains. Domain language lives in [`GLOSSARY.md`](GLOSSARY.md), decisions in [`docs/adr`](docs/adr), and the rules for coding agents in [`AGENTS.md`](AGENTS.md). [`llms.txt`](llms.txt) indexes the docs for agents.
 
 ## Releases
 

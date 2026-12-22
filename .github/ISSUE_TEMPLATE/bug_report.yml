@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in a package behaves differently from its documentation.
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Never paste a real person's RUT or other personal data: use a generated one (`generateRut()` from `@usedix/rut/generate`) or a well-known example such as `12.345.678-5`.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@usedix/rut"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The smallest code that shows the problem, with its input.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+      description: What you expected, what happened instead, and the docs line you relied on, if any.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js or browser version, bundler, and the schema library and its version, if one is involved.
+  - type: checkboxes
+    id: ai
+    attributes:
+      label: AI assistance
+      description: See "Issues written with AI" in CONTRIBUTING.md.
+      options:
+        - label: I wrote or reviewed every line of this issue myself and ran the reproduction.
+          required: true
