@@ -9,6 +9,7 @@ import type {
 } from "valibot";
 
 import { pickCanonical, pickInput, validateRut, type PickOutput } from "./adapter.js";
+import { assertMinBody } from "./body.js";
 import type { CanonicalRut, RutIssueCode, RutOptions } from "./index.js";
 
 // Valibot schemas are plain objects that follow its `BaseSchema` contract, so this subpath
@@ -61,6 +62,7 @@ function createSchema<Output extends string>(
   options: RutValibotOptions,
   toOutput: PickOutput<Output>,
 ): RutValibotSchema<Output> {
+  assertMinBody(options.minBody);
   return {
     kind: "schema",
     type: "rut",

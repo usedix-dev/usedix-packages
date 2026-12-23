@@ -91,6 +91,14 @@ describe("parseRut", () => {
     expect(parseRut("11.111.111-1").success).toBe(true);
   });
 
+  it("accepts a one-digit Body when no minimum is set", () => {
+    expect(parseRut("1-9").success).toBe(true);
+  });
+
+  it.each([0, 1.5, Number.NaN, 100_000_000])("throws for an invalid minBody of %s", (minBody) => {
+    expect(() => parseRut("1-9", { minBody })).toThrow(RangeError);
+  });
+
   it("rejects repeated-digit Bodies with repeated_digits when asked", () => {
     expect(parseRut("11.111.111-1", { rejectRepeatedDigits: true })).toMatchObject({
       success: false,

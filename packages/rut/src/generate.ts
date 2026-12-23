@@ -1,7 +1,5 @@
+import { MAX_BODY } from "./body.js";
 import { computeVerifierDigit, type CanonicalRut } from "./index.js";
-
-/** The largest Body a RUT can have: 8 digits. */
-const MAX_BODY = 99_999_999;
 
 /** Draws before giving up on luck and walking to the next allowed Body. */
 const MAX_DRAWS = 32;

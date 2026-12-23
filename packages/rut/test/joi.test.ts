@@ -102,6 +102,16 @@ describe("canonicalRutSchema (Joi)", () => {
     ]);
   });
 
+  it("keeps the configured minimum Body when cloned with required", () => {
+    const schema = canonicalRutSchema({ minBody: 1_000_000 }).required();
+
+    expect(schema.validate("1-9").error?.details[0]).toMatchObject({
+      type: "rut.invalid_body",
+      context: { code: "invalid_body" },
+    });
+    expect(schema.validate("1.000.000-9")).toEqual({ value: "10000009" });
+  });
+
   it("validates asynchronously too", async () => {
     await expect(canonicalRutSchema().validateAsync("12.345.678-5")).resolves.toBe("123456785");
   });

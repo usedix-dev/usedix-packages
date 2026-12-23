@@ -3,14 +3,14 @@
     "name": "@usedix/rut (core)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "1 kB",
+    "limit": "1.1 kB",
     "gzip": true
   },
   {
     "name": "@usedix/rut/standard-schema",
     "path": "dist/standard-schema.js",
     "import": "*",
-    "limit": "1 kB",
+    "limit": "1.05 kB",
     "gzip": true
   },
   {
