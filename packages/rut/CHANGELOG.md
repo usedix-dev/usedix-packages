@@ -1,5 +1,11 @@
 # @usedix/rut
 
+## 1.1.0
+
+### Minor Changes
+
+- [#34](https://github.com/usedix-dev/usedix-packages/pull/34) [`ea7fcbd`](https://github.com/usedix-dev/usedix-packages/commit/ea7fcbddf5a43649a48df14d82886ca0160167e9) Thanks [@nikosantis](https://github.com/nikosantis)! - Add an optional `minBody` rule to RUT validation and schema adapters. Values below the configured minimum fail with `invalid_body`.
+
 ## 1.0.1
 
 ### Patch Changes
