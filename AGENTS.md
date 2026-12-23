@@ -33,3 +33,7 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
+
+### Installing skills
+
+If a dependency ships its own skill, allow it through pnpm (`pnpm approve`), so the skill matches the installed version. Install any other skill with `pnpm dlx skills@latest add`.
