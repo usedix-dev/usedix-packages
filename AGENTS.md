@@ -2,9 +2,23 @@
 
 Monorepo of public, open-source TypeScript packages published to npm under the `@usedix` scope. Everything in the repo (code, comments, docs, commits) is in English; package READMEs may also ship a Spanish version.
 
+## Workflow
+
+Work is issue-first:
+
+1. **Discuss or file**: leave the working tree untouched. Get the maintainer's approval before creating or editing anything on GitHub, including issues, comments and labels.
+2. **Implement**: start when the maintainer asks for it and the issue is labelled `ready-for-agent`. Small fixes, as defined in [CONTRIBUTING.md](CONTRIBUTING.md#before-you-write-code), need no issue.
+3. **Before handing over**: follow [Making a change](CONTRIBUTING.md#making-a-change) for tests, checks and changesets.
+
 ## Git policy
 
-Agents never run `git commit` or `git push`. The maintainer publishes all changes. Prepare changes locally and suggest a commit message instead.
+Agents never run `git commit` or `git push`. The maintainer publishes all changes. `main` only accepts pull requests, so prepare changes locally and finish by suggesting one command that creates a branch, stages only the task's files and commits with a one-line Conventional Commits title, without `Co-Authored-By`:
+
+```sh
+git switch -c <branch> && git add <files> && git commit -m "<title>"
+```
+
+If the task's branch is already checked out, leave out `git switch`.
 
 ## Agent skills
 
