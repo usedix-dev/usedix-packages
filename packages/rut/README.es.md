@@ -7,7 +7,7 @@ Parsea, valida y formatea **RUTs** chilenos. Un core sin dependencias y un subpa
 - **Estricto**: solo acepta RUTs bien escritos y siempre comprueba el dígito verificador.
 - **Tipado**: `CanonicalRut` es un tipo con marca (branded), y cada error trae un código legible por máquina.
 - **Privado**: los errores nunca contienen el valor enviado.
-- **Liviano**: el core pesa menos de 1 kB con gzip y no tiene efectos secundarios.
+- **Liviano**: el core pesa menos de 1,1 kB minificado y comprimido con gzip, y no tiene efectos secundarios.
 
 ## Instalación
 
@@ -62,6 +62,10 @@ La API usa estos términos en inglés:
 
 ## Qué cuenta como un RUT válido
 
+Un RUT es estructuralmente válido si tiene un formato reconocido, un cuerpo distinto de cero de 1 a 8 dígitos después de quitar los ceros a la izquierda y un dígito verificador que coincide con el cuerpo. Para confirmar que fue asignado a un titular, consulta una fuente autorizada.
+
+`1-9` es estructuralmente válido y su RUT canónico es `19`. Si tu aplicación exige un cuerpo mínimo, pasa `minBody` a las funciones de validación o a los adaptadores de schemas. Por ejemplo, `canonicalRutSchema({ minBody: 1_000_000 })` rechaza `1-9`, `00000001-9` y `999.999-K`, y acepta `1.000.000-9`. El mínimo es inclusivo y se aplica después de quitar los ceros a la izquierda. Su valor por defecto es `1` y debe ser un entero entre `1` y `99_999_999`. Una configuración inválida lanza un `RangeError` al llamar a una función de validación o al crear un schema. Para generar datos de prueba dentro del mismo rango, pasa ese mínimo como `min` a `generateRut`.
+
 Todas las funciones y schemas del paquete aplican las mismas reglas:
 
 | Input                          | Resultado                                                                     |
@@ -87,7 +91,7 @@ Los cuerpos de un solo dígito repetido, como `11.111.111-1`, son válidos matem
 | ------------------ | ------------------------------------------------------------------ |
 | `invalid_type`     | El valor no es un string.                                          |
 | `invalid_format`   | El string no tiene una forma de RUT reconocida.                    |
-| `invalid_body`     | El cuerpo no tiene de 1 a 8 dígitos, o es cero.                    |
+| `invalid_body`     | El cuerpo está fuera del rango permitido, incluido `minBody`.      |
 | `invalid_verifier` | El dígito verificador no corresponde al cuerpo.                    |
 | `repeated_digits`  | El cuerpo repite un solo dígito (solo con `rejectRepeatedDigits`). |
 
@@ -97,7 +101,7 @@ Traduce los códigos a tus propios mensajes; los mensajes por defecto están en 
 
 ### `parseRut(input, options?)`
 
-Parsea sin lanzar errores. Devuelve `{ success: true, value: { body, verifier, canonical } }` o `{ success: false, issue: { code, message } }`.
+Devuelve `{ success: true, value: { body, verifier, canonical } }` para valores válidos o `{ success: false, issue: { code, message } }` para valores inválidos.
 
 ```ts
 parseRut("12.345.678-5"); // { success: true, value: { body: "12345678", verifier: "5", canonical: "123456785" } }
@@ -106,7 +110,7 @@ parseRut("12345678-4"); // { success: false, issue: { code: "invalid_verifier", 
 
 ### `isValidRut(input, options?)`
 
-Si `input` es un RUT válido, como booleano.
+Devuelve `true` si `input` es estructuralmente válido y cumple las opciones indicadas.
 
 ### `toCanonicalRut(input, options?)`
 
@@ -274,8 +278,8 @@ Cada subpath tiene un presupuesto, minificado y con gzip, que el CI hace cumplir
 
 | Subpath                       | Presupuesto |
 | ----------------------------- | ----------- |
-| `@usedix/rut`                 | 1 kB        |
-| `@usedix/rut/standard-schema` | 1 kB        |
+| `@usedix/rut`                 | 1.1 kB      |
+| `@usedix/rut/standard-schema` | 1.05 kB     |
 | `@usedix/rut/valibot`         | 1.25 kB     |
 | `@usedix/rut/zod`             | 1.25 kB     |
 | `@usedix/rut/joi`             | 1.25 kB     |

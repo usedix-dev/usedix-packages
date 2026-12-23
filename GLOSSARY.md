@@ -18,12 +18,18 @@ _Avoid_: digits, number, cuerpo, mantissa
 The single trailing character of a **RUT** (`0`–`9` or `K`), derived from the **Body** by modulo 11.
 _Avoid_: DV, check digit, dígito verificador
 
+**Structurally valid RUT**:
+A value in a recognized RUT format with a nonzero **Body** of 1 to 8 digits and a matching **Verifier digit**.
+
+**Assigned RUT**:
+A **RUT** issued by the relevant authority to a **Natural person** or **Legal entity**.
+
 **Canonical RUT**:
-A valid **RUT** written as its **Body** followed directly by its **Verifier digit**, uppercase, with no dots, dash or spaces (e.g. `123456785`). The one form meant for storage and comparison.
+A **Structurally valid RUT** written as its **Body** followed directly by its **Verifier digit**, uppercase, with no dots, dash or spaces (e.g. `123456785`). The one form meant for storage and comparison.
 _Avoid_: normalized RUT, clean RUT, raw RUT
 
 **Display RUT**:
-A valid **RUT** written for people to read, with thousands dots and a dash before the **Verifier digit** (e.g. `12.345.678-5`).
+A **Structurally valid RUT** written for people to read, with thousands dots and a dash before the **Verifier digit** (e.g. `12.345.678-5`).
 _Avoid_: formatted RUT, pretty RUT
 
 ### Holders

@@ -1,3 +1,5 @@
+import { assertMinBody } from "./body.js";
+
 declare const canonicalRutBrand: unique symbol;
 
 /** A valid RUT as Body followed by Verifier digit, uppercase, no separators: `123456785`. */
@@ -15,6 +17,8 @@ export interface ParsedRut {
 }
 
 export interface RutOptions {
+  /** Smallest allowed numeric Body, inclusive. An integer from 1 to 99,999,999. Defaults to 1. */
+  readonly minBody?: number | undefined;
   /**
    * Reject Bodies made of one repeated digit, such as `11111111`, as a business rule.
    * They are mathematically valid, so this is off by default.
@@ -51,7 +55,7 @@ export type ParseRutResult = ParseRutSuccess | ParseRutFailure;
 const MESSAGES: Record<RutIssueCode, string> = {
   invalid_type: "Invalid RUT: expected a string.",
   invalid_format: "Invalid RUT: unrecognized format.",
-  invalid_body: "Invalid RUT: the body must be 1 to 8 digits and not zero.",
+  invalid_body: "Invalid RUT: the body is out of range.",
   invalid_verifier: "Invalid RUT: the verifier digit does not match.",
   repeated_digits: "Invalid RUT: the body repeats a single digit.",
 };
@@ -114,14 +118,17 @@ export function computeVerifierDigit(body: string): VerifierDigit {
 const RUT_SHAPE = /^(?:\d{1,12}-?[\dkK]|\d{1,2}\.\d{3}\.\d{3}-[\dkK]|\d{1,3}\.\d{3}-[\dkK])$/;
 
 /**
- * Parses `input` as a RUT without throwing.
+ * Parses `input` as a RUT and reports invalid input without throwing.
  *
  * Accepts the compact (`123456785`), dashed (`12345678-5`) and dotted (`12.345.678-5`)
  * shapes, after trimming surrounding whitespace. `k` is uppercased and leading zeros
  * are removed from the Body. Anything else, including non-strings, fails with an issue
  * whose message never contains the submitted value.
+ * Throws `RangeError` if `minBody` is outside the supported integer range.
  */
 export function parseRut(input: unknown, options: RutOptions = {}): ParseRutResult {
+  const { minBody } = options;
+  assertMinBody(minBody);
   if (typeof input !== "string") return fail("invalid_type");
   const trimmed = input.trim();
   if (!RUT_SHAPE.test(trimmed)) return fail("invalid_format");
@@ -131,6 +138,7 @@ export function parseRut(input: unknown, options: RutOptions = {}): ParseRutResu
   if (body === null) return fail("invalid_body");
   const expected = computeVerifier(body);
   if (verifier !== expected) return fail("invalid_verifier");
+  if (minBody !== undefined && Number(body) < minBody) return fail("invalid_body");
   if (options.rejectRepeatedDigits && /^(\d)\1+$/.test(body)) return fail("repeated_digits");
   return {
     success: true,

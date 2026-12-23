@@ -1,4 +1,5 @@
 import { pickCanonical, pickInput, validateRut, type PickOutput } from "./adapter.js";
+import { assertMinBody } from "./body.js";
 import type { CanonicalRut, RutIssue, RutOptions } from "./index.js";
 
 // The Standard Schema v1 interfaces this subpath implements, copied from
@@ -38,6 +39,7 @@ function createSchema<Output extends string>(
   options: RutSchemaOptions,
   toOutput: PickOutput<Output>,
 ): RutStandardSchema<Output> {
+  assertMinBody(options.minBody);
   return {
     "~standard": {
       version: 1,

@@ -34,6 +34,7 @@ Use `canonicalRutSchema` for any value that is stored, so the database holds one
 - The Body is 1 to 8 digits and not zero; the last character is always the Verifier digit.
 - Only strings are RUTs: numbers fail with `invalid_type`. Keep RUTs as strings end to end.
 - Issue codes: `invalid_type`, `invalid_format`, `invalid_body`, `invalid_verifier`, `repeated_digits`. Translate by code: pass `message` (a string; in Zod also a function of `{ code }`, in Valibot a function of the issue) or map `issue.code` in the UI.
+- Set `minBody` on a validator or schema when the application has a minimum Body. For matching test data, pass the same value as `min` to `generateRut`.
 - `rejectRepeatedDigits: true` rejects Bodies like `11111111`, a business rule; they are valid by default.
 
 ## Privacy

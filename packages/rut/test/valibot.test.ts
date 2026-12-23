@@ -115,6 +115,21 @@ describe("canonicalRutSchema (Valibot)", () => {
     ]);
   });
 
+  it("enforces the minimum Body on a canonical RUT form field", () => {
+    const schema = v.object({ rut: canonicalRutSchema({ minBody: 1_000_000 }) });
+
+    for (const rut of ["1-9", "00000001-9", "999.999-K"]) {
+      const result = v.safeParse(schema, { rut });
+      expect(result.issues?.[0]).toMatchObject({ code: "invalid_body" });
+    }
+
+    expect(v.parse(schema, { rut: "01.000.000-9" })).toEqual({ rut: "10000009" });
+  });
+
+  it("rejects an invalid minimum Body while creating the schema", () => {
+    expect(() => canonicalRutSchema({ minBody: 0 })).toThrow(RangeError);
+  });
+
   it("outputs the Canonical RUT inside v.object", () => {
     const schema = v.object({ rut: canonicalRutSchema() });
     expect(v.parse(schema, { rut: "12.345.678-5" })).toEqual({ rut: "123456785" });

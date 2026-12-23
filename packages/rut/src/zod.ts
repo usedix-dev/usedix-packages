@@ -1,6 +1,7 @@
 import * as z from "zod";
 
 import { pickCanonical, pickInput, validateRut, type PickOutput } from "./adapter.js";
+import { assertMinBody } from "./body.js";
 import type { CanonicalRut, RutIssueCode, RutOptions } from "./index.js";
 
 /**
@@ -51,6 +52,7 @@ function createSchema<Output extends string>(
   options: RutZodOptions,
   toOutput: PickOutput<Output>,
 ): RutZodSchema<Output> {
+  assertMinBody(options.minBody);
   // z.custom without a check accepts any value: the core reports non-strings as invalid_type.
   return z.custom<string>().transform((value, ctx) => {
     const result = validateRut(value, options, toOutput);

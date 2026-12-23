@@ -1,6 +1,7 @@
 import Joi from "joi";
 
 import { pickCanonical, pickInput, validateRut } from "./adapter.js";
+import { assertMinBody } from "./body.js";
 import type { CanonicalRut, RutIssueCode, RutOptions } from "./index.js";
 
 /**
@@ -26,15 +27,14 @@ export interface RutJoiOptions extends RutOptions {
 const MESSAGES = {
   "rut.invalid_type": "{{#label}} must be a string",
   "rut.invalid_format": "{{#label}} must be a RUT",
-  "rut.invalid_body": "{{#label}} must have a body of 1 to 8 digits, not zero",
+  "rut.invalid_body": "{{#label}} has a body out of range",
   "rut.invalid_verifier": "{{#label}} has a verifier digit that does not match",
   "rut.repeated_digits": "{{#label}} must not repeat a single digit",
 } as const satisfies Record<`rut.${RutIssueCode}`, string>;
 
 // Stored on the schema as one flag, so cloning (`.required()`, `.messages()`…) keeps it.
-interface RutFlag {
+interface RutFlag extends RutOptions {
   readonly output: "input" | "canonical";
-  readonly rejectRepeatedDigits: boolean;
 }
 
 interface RutJoiRoot extends Joi.Root {
@@ -50,11 +50,11 @@ const rutJoi = Joi.extend((joi: Joi.Root) => ({
     return schema.$_setFlag("rut", flag) as unknown as Joi.Schema;
   },
   validate(value: unknown, helpers: Joi.CustomHelpers) {
-    const { output, rejectRepeatedDigits } = helpers.schema.$_getFlag("rut") as RutFlag;
+    const flag = helpers.schema.$_getFlag("rut") as RutFlag;
     const result = validateRut(
       value,
-      { rejectRepeatedDigits },
-      output === "canonical" ? pickCanonical : pickInput,
+      flag,
+      flag.output === "canonical" ? pickCanonical : pickInput,
     );
     if (!result.success) {
       const { code } = result.issue;
@@ -70,8 +70,10 @@ function createSchema<Output extends string>(
   output: RutFlag["output"],
   options: RutJoiOptions,
 ): RutJoiSchema<Output> {
+  assertMinBody(options.minBody);
   const schema = rutJoi.rut({
     output,
+    minBody: options.minBody,
     rejectRepeatedDigits: options.rejectRepeatedDigits === true,
   });
   const { message } = options;
