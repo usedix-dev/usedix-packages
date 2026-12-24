@@ -9,6 +9,7 @@ Work is issue-first:
 1. **Discuss or file**: leave the working tree untouched. Get the maintainer's approval before creating or editing anything on GitHub, including issues, comments and labels.
 2. **Implement**: start when the maintainer asks for it and the issue is labelled `ready-for-agent`. Small fixes, as defined in [CONTRIBUTING.md](CONTRIBUTING.md#before-you-write-code), need no issue.
 3. **Before handing over**: follow [Making a change](CONTRIBUTING.md#making-a-change) for tests, checks and changesets.
+4. **Second review**: `implement` reviews with the session's own model. If the change touches a package's public API or runtime behaviour, finish by suggesting that the maintainer run `code-review` against `main` in a fresh session, on the strongest model available in their tool.
 
 ## Git policy
 
