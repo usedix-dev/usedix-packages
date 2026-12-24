@@ -206,7 +206,7 @@ const issue = result.error?.issues[0];
 if (issue && isRutZodIssue(issue)) issue.params.code; // "invalid_verifier", typed RutIssueCode
 ```
 
-Every failure is one `custom` issue with the core code in `params.code`; `isRutZodIssue` narrows it. `message` is a string or a function of `{ code }`, and it takes the place of Zod's error maps and locales. `z.toJSONSchema` cannot represent these schemas (a custom type with a transform): pass `unrepresentable: "any"` or an `override` there. Exported types: `RutZodSchema`, `RutZodIssue` and `RutZodOptions`.
+Every failure is one `custom` issue with `params: { type: "rut", code }`, where `code` is the core code; `isRutZodIssue` narrows it. `message` is a string or a function of `{ code }`, and it takes the place of Zod's error maps and locales. `z.toJSONSchema` cannot represent these schemas (a custom type with a transform): pass `unrepresentable: "any"` or an `override` there. Exported types: `RutZodSchema`, `RutZodIssue` and `RutZodOptions`.
 
 ### `@usedix/rut/joi`
 

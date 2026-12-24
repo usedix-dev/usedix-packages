@@ -160,6 +160,7 @@ describe("Zod issue types", () => {
     const issue = {} as z.core.$ZodIssue;
     if (isRutZodIssue(issue)) {
       expectTypeOf(issue.params.code).toEqualTypeOf<RutIssueCode>();
+      expectTypeOf(issue.params.type).toEqualTypeOf<"rut">();
     }
   });
 });
