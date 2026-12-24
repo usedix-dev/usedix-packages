@@ -18,7 +18,7 @@ describe("rutSchema (Zod)", () => {
   ])("fails %o with one custom issue carrying the code %s", (input, code) => {
     const result = rutSchema().safeParse(input);
     expect(result.error?.issues).toEqual([
-      expect.objectContaining({ code: "custom", params: { code } }),
+      expect.objectContaining({ code: "custom", params: { type: "rut", code } }),
     ]);
   });
 
@@ -29,7 +29,7 @@ describe("rutSchema (Zod)", () => {
   it("fails repeated-digit Bodies with repeated_digits when asked", () => {
     const result = rutSchema({ rejectRepeatedDigits: true }).safeParse("11.111.111-1");
     expect(result.error?.issues).toEqual([
-      expect.objectContaining({ params: { code: "repeated_digits" } }),
+      expect.objectContaining({ params: { type: "rut", code: "repeated_digits" } }),
     ]);
   });
 
@@ -76,15 +76,24 @@ describe("rutSchema (Zod)", () => {
   it("reports the field path and code inside z.object", () => {
     const result = z.object({ rut: rutSchema() }).safeParse({ rut: "12345678-4" });
     expect(result.error?.issues).toEqual([
-      expect.objectContaining({ path: ["rut"], params: { code: "invalid_verifier" } }),
+      expect.objectContaining({ path: ["rut"], params: { type: "rut", code: "invalid_verifier" } }),
     ]);
   });
 });
 
 describe("isRutZodIssue", () => {
-  it("recognises the issues of a RUT schema", () => {
-    const issue = rutSchema().safeParse("12345678-4").error!.issues[0]!;
-    expect(isRutZodIssue(issue) && issue.params.code).toBe("invalid_verifier");
+  it.each([
+    [null, "invalid_type"],
+    ["12..345.678-5", "invalid_format"],
+    ["0-0", "invalid_body"],
+    ["12345678-4", "invalid_verifier"],
+    ["11.111.111-1", "repeated_digits"],
+  ])("recognises the issue both RUT schemas raise for %o, with the code %s", (input, code) => {
+    for (const createSchema of [rutSchema, canonicalRutSchema]) {
+      const schema = createSchema({ rejectRepeatedDigits: true });
+      const issue = schema.safeParse(input).error!.issues[0]!;
+      expect(isRutZodIssue(issue) && issue.params.code).toBe(code);
+    }
   });
 
   it("rejects other custom issues and Zod's own issues", () => {
@@ -95,6 +104,14 @@ describe("isRutZodIssue", () => {
     ];
     expect(issues.filter(isRutZodIssue)).toEqual([]);
   });
+
+  it.each([{ code: "invalid_format" }, { type: "public_id", code: "invalid_format" }])(
+    "rejects an issue of another schema that shares a code name: %o",
+    (params) => {
+      const other = z.string().refine(() => false, { params });
+      expect(other.safeParse("x").error!.issues.filter(isRutZodIssue)).toEqual([]);
+    },
+  );
 });
 
 describe("canonicalRutSchema (Zod)", () => {
@@ -113,14 +130,17 @@ describe("canonicalRutSchema (Zod)", () => {
   ])("fails %o with one custom issue carrying the code %s", (input, code) => {
     const result = canonicalRutSchema().safeParse(input);
     expect(result.error?.issues).toEqual([
-      expect.objectContaining({ code: "custom", params: { code } }),
+      expect.objectContaining({ code: "custom", params: { type: "rut", code } }),
     ]);
   });
 
   it("honours rejectRepeatedDigits and a custom message together", () => {
     const schema = canonicalRutSchema({ rejectRepeatedDigits: true, message: "RUT no permitido" });
     expect(schema.safeParse("111111111").error?.issues).toEqual([
-      expect.objectContaining({ message: "RUT no permitido", params: { code: "repeated_digits" } }),
+      expect.objectContaining({
+        message: "RUT no permitido",
+        params: { type: "rut", code: "repeated_digits" },
+      }),
     ]);
   });
 

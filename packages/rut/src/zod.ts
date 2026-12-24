@@ -30,22 +30,13 @@ export interface RutZodOptions extends RutOptions {
 
 /** A Zod issue raised by a RUT schema, with the core issue code in `params.code`. */
 export interface RutZodIssue extends z.core.$ZodIssueCustom {
-  readonly params: { readonly code: RutIssueCode };
+  readonly params: { readonly type: "rut"; readonly code: RutIssueCode };
 }
-
-// Every core issue code; `satisfies` fails the build if the core adds one.
-const RUT_ISSUE_CODES = {
-  invalid_type: true,
-  invalid_format: true,
-  invalid_body: true,
-  invalid_verifier: true,
-  repeated_digits: true,
-} as const satisfies Record<RutIssueCode, true>;
 
 /** Whether a Zod issue comes from a RUT schema; narrows `params.code` to the core code. */
 export function isRutZodIssue(issue: z.core.$ZodIssue): issue is RutZodIssue {
-  const code: unknown = issue.code === "custom" ? issue.params?.["code"] : undefined;
-  return typeof code === "string" && Object.hasOwn(RUT_ISSUE_CODES, code);
+  // The marker matters: other schemas, like those of `@usedix/public-id`, share code names.
+  return issue.code === "custom" && issue.params?.["type"] === "rut";
 }
 
 function createSchema<Output extends string>(
@@ -61,7 +52,7 @@ function createSchema<Output extends string>(
     ctx.issues.push({
       code: "custom",
       input: undefined,
-      params: { code },
+      params: { type: "rut", code },
       message:
         typeof options.message === "function"
           ? options.message({ code })
