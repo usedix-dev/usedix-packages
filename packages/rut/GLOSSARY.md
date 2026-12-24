@@ -1,6 +1,6 @@
-# usedix packages
+# @usedix/rut
 
-Public packages for working with identifiers and data specific to Chile, starting with the national tax and identity number.
+The language of the Chilean national tax and identity number and of those who hold it.
 
 ## Language
 

@@ -1,6 +1,6 @@
 # usedix packages
 
-Public, open-source TypeScript packages for identifiers and data specific to Chile, published to npm under the `@usedix` scope.
+Public, open-source TypeScript packages by usedix, ready to use in any project, published to npm under the `@usedix` scope.
 
 ## Packages
 
@@ -53,7 +53,7 @@ pnpm format
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open an issue or a pull request: it covers when to open an issue first, changesets and pull request titles. Report vulnerabilities privately, as [`SECURITY.md`](SECURITY.md) explains. Domain language lives in [`GLOSSARY.md`](GLOSSARY.md), decisions in [`docs/adr`](docs/adr), and the rules for coding agents in [`AGENTS.md`](AGENTS.md). [`llms.txt`](llms.txt) indexes the docs for agents.
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open an issue or a pull request: it covers when to open an issue first, changesets and pull request titles. Report vulnerabilities privately, as [`SECURITY.md`](SECURITY.md) explains. Each package's domain language lives in its own glossary: [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md) lists them. Decisions live in [`docs/adr`](docs/adr), and the rules for coding agents in [`AGENTS.md`](AGENTS.md). [`llms.txt`](llms.txt) indexes the docs for agents.
 
 ## Releases
 
