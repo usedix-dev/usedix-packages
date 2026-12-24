@@ -1,5 +1,11 @@
 # @usedix/rut
 
+## 1.1.1
+
+### Patch Changes
+
+- [#44](https://github.com/usedix-dev/usedix-packages/pull/44) [`3b9b485`](https://github.com/usedix-dev/usedix-packages/commit/3b9b485bd2a6ed5585a18375b43f4de58c9c3a47) Thanks [@nikosantis](https://github.com/nikosantis)! - Fix `isRutZodIssue` matching issues of other schemas that share a code name, like those of `@usedix/public-id`. The `params` of a RUT Zod issue now include `type: "rut"`.
+
 ## 1.1.0
 
 ### Minor Changes
