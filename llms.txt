@@ -1,6 +1,6 @@
 # usedix packages
 
-> Public, open-source TypeScript packages for identifiers and data specific to Chile, published to npm under the `@usedix` scope. ESM only, typed, documented in English and Spanish.
+> Public, open-source TypeScript packages by usedix, ready to use in any project, published to npm under the `@usedix` scope. ESM only, typed, documented in English and Spanish.
 
 ## Packages
 
@@ -13,5 +13,5 @@
 - [CONTRIBUTING.md](https://github.com/usedix-dev/usedix-packages/blob/main/CONTRIBUTING.md): issue-first changes, rules for AI-written issues, changesets and pull request titles.
 - [SECURITY.md](https://github.com/usedix-dev/usedix-packages/blob/main/SECURITY.md): how to report a vulnerability privately.
 - [AGENTS.md](https://github.com/usedix-dev/usedix-packages/blob/main/AGENTS.md): how agents work in this repo.
-- [GLOSSARY.md](https://github.com/usedix-dev/usedix-packages/blob/main/GLOSSARY.md): the domain language the code and docs use.
+- [GLOSSARY-MAP.md](https://github.com/usedix-dev/usedix-packages/blob/main/GLOSSARY-MAP.md): links each package's glossary, the domain language its code and docs use.
 - [Architecture decisions](https://github.com/usedix-dev/usedix-packages/tree/main/docs/adr): the recorded decisions behind the packages.

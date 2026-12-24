@@ -29,7 +29,7 @@ The [README](README.md#development) lists the setup and the commands. Before you
 2. Run `pnpm lint`, `pnpm format`, `pnpm typecheck`, `pnpm test` and `pnpm test:pack`. CI runs these and more on every pull request.
 3. Add a changeset if the change touches what a package ships: run `pnpm changeset` and write one line for the changelog. See [`.changeset/README.md`](.changeset/README.md).
 4. If the change adds or renames a package's agent skill, follow the layout in the [README](README.md#agent-skills).
-5. Use the domain terms in [GLOSSARY.md](GLOSSARY.md) and respect the decisions in [`docs/adr`](docs/adr). Code, comments and docs are in English; a package README may also ship in Spanish.
+5. Use the domain terms in the package's glossary, listed in [GLOSSARY-MAP.md](GLOSSARY-MAP.md), and respect the decisions in [`docs/adr`](docs/adr). Code, comments and docs are in English; a package README may also ship in Spanish.
 
 ## Pull requests
 

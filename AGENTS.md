@@ -33,7 +33,7 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 ### Domain docs
 
-Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
+Multi-context: one `packages/<package>/GLOSSARY.md` per package, listed in `GLOSSARY-MAP.md`, and `docs/adr/` at the repo root, all created lazily. See `docs/agents/domain.md`.
 
 ### Installing skills
 
