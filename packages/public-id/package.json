@@ -1,6 +1,6 @@
 {
   "name": "@usedix/public-id",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Typed, prefixed public IDs such as usr_2Vh8kQm4TzXa. Zero-dependency core.",
   "keywords": [
     "id",
