@@ -1,0 +1,10 @@
+{
+  "extends": "@usedix/tsconfig/base.json",
+  "compilerOptions": {
+    "paths": {
+      "@usedix/public-id": ["./src/index.ts"],
+      "@usedix/public-id/*": ["./src/*.ts"]
+    }
+  },
+  "include": ["src", "test", "test-pack", "*.config.ts"]
+}

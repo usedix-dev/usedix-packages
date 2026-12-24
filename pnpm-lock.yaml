@@ -213,6 +213,45 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(yaml@2.9.1))
 
+  packages/public-id:
+    devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: 0.18.6
+        version: 0.18.6
+      '@size-limit/preset-small-lib':
+        specifier: 14.3.0
+        version: 14.3.0(size-limit@14.3.0)
+      '@standard-schema/spec':
+        specifier: 1.1.0
+        version: 1.1.0
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+      '@usedix/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      publint:
+        specifier: 0.3.25
+        version: 0.3.25
+      size-limit:
+        specifier: 14.3.0
+        version: 14.3.0
+      tsdown:
+        specifier: 0.23.11
+        version: 0.23.11(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.2)
+      typescript:
+        specifier: 7.1.2
+        version: 7.1.2
+      valibot:
+        specifier: 1.6.0
+        version: 1.6.0(typescript@7.1.2)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(yaml@2.9.1))
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
   packages/rut:
     devDependencies:
       '@arethetypeswrong/cli':

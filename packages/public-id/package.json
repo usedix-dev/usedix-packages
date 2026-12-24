@@ -1,0 +1,85 @@
+{
+  "name": "@usedix/public-id",
+  "version": "0.0.0",
+  "description": "Typed, prefixed public IDs such as usr_2Vh8kQm4TzXa. Zero-dependency core.",
+  "keywords": [
+    "id",
+    "prefixed-id",
+    "public-id",
+    "typescript",
+    "validation"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usedix-dev/usedix-packages.git",
+    "directory": "packages/public-id"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.es.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./standard-schema": {
+      "types": "./dist/standard-schema.d.ts",
+      "default": "./dist/standard-schema.js"
+    },
+    "./valibot": {
+      "types": "./dist/valibot.d.ts",
+      "default": "./dist/valibot.js"
+    },
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "default": "./dist/zod.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:pack": "vitest run --config vitest.pack.config.ts",
+    "publint": "publint --strict",
+    "attw": "attw --pack . --profile esm-only",
+    "size-limit": "size-limit"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@size-limit/preset-small-lib": "14.3.0",
+    "@standard-schema/spec": "1.1.0",
+    "@types/node": "26.6.12",
+    "@usedix/tsconfig": "workspace:*",
+    "publint": "0.3.25",
+    "size-limit": "14.3.0",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2",
+    "valibot": "1.6.0",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "valibot": "^1",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "valibot": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

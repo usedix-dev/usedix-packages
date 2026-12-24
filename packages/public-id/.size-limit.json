@@ -1,0 +1,31 @@
+[
+  {
+    "name": "@usedix/public-id (core)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "1.1 kB",
+    "gzip": true
+  },
+  {
+    "name": "@usedix/public-id/standard-schema",
+    "path": "dist/standard-schema.js",
+    "import": "*",
+    "limit": "450 B",
+    "gzip": true
+  },
+  {
+    "name": "@usedix/public-id/valibot",
+    "path": "dist/valibot.js",
+    "import": "*",
+    "limit": "700 B",
+    "gzip": true
+  },
+  {
+    "name": "@usedix/public-id/zod",
+    "path": "dist/zod.js",
+    "import": "*",
+    "ignore": ["zod"],
+    "limit": "550 B",
+    "gzip": true
+  }
+]
