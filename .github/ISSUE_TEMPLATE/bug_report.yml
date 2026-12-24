@@ -12,6 +12,7 @@ body:
       label: Package
       options:
         - "@usedix/rut"
+        - "@usedix/public-id"
     validations:
       required: true
   - type: input

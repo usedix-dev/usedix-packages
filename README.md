@@ -4,9 +4,10 @@ Public, open-source TypeScript packages by usedix, ready to use in any project, 
 
 ## Packages
 
-| Package                       | What it does                                                                                                         | Docs                                                                     |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [`@usedix/rut`](packages/rut) | Parse, validate and format Chilean RUTs: a zero-dependency core plus Standard Schema, Valibot, Zod and Joi adapters. | [English](packages/rut/README.md) · [Español](packages/rut/README.es.md) |
+| Package                                   | What it does                                                                                                                                 | Docs                                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`@usedix/rut`](packages/rut)             | Parse, validate and format Chilean RUTs: a zero-dependency core plus Standard Schema, Valibot, Zod and Joi adapters.                         | [English](packages/rut/README.md) · [Español](packages/rut/README.es.md)             |
+| [`@usedix/public-id`](packages/public-id) | Generate, validate and type prefixed public IDs (`usr_2Vh8kQm4TzXa`): a zero-dependency core plus Standard Schema, Valibot and Zod adapters. | [English](packages/public-id/README.md) · [Español](packages/public-id/README.es.md) |
 
 Every package is:
 
@@ -29,9 +30,10 @@ Or install one skill straight from this repository by its name. Always pass `--s
 npx skills add usedix-dev/usedix-packages --skill usedix-rut
 ```
 
-| Skill        | Package                       |
-| ------------ | ----------------------------- |
-| `usedix-rut` | [`@usedix/rut`](packages/rut) |
+| Skill              | Package                                   |
+| ------------------ | ----------------------------------------- |
+| `usedix-rut`       | [`@usedix/rut`](packages/rut)             |
+| `usedix-public-id` | [`@usedix/public-id`](packages/public-id) |
 
 To add a skill to a package, put it at `packages/<package>/skills/<skill>/SKILL.md`, with a frontmatter `name` equal to `<skill>`, and include `"skills"` in the package's `files`. List the package's `skills` folder in [`skills.sh.json`](skills.sh.json) so `skills add` finds it, and add a row above. `pnpm lint` checks all of this.
 
